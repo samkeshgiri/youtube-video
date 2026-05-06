@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>High Quality Downloader</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: white;
+    }
+
+    /* Header */
+    header {
+      background: #020617;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    header h2 {
+      color: #22c55e;
+    }
+
+    header nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    header nav a:hover {
+      color: #22c55e;
+    }
+
+    /* Main Container */
+    .container {
+      margin-top: 80px;
+      text-align: center;
+    }
+
+    .card {
+      background: #020617;
+      padding: 30px;
+      border-radius: 12px;
+      width: 400px;
+      margin: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    input, select {
+      padding: 12px;
+      width: 100%;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      padding: 12px;
+      width: 100%;
+      background: #22c55e;
+      border: none;
+      border-radius: 8px;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #16a34a;
+    }
+
+    h3 {
+      margin-top: 20px;
+      color: #22c55e;
+    }
+
+    p {
+      margin-top: 10px;
+      color: #cbd5f5;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 239px;
+      background: #020617;
+      padding: 20px;
+      text-align: center;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    footer span {
+      color: #22c55e;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <h2>🎬 Downloader</h2>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Features</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="card">
+
+      <h1>High Quality YouTube Downloader</h1>
+
+      <!-- URL Form -->
+      <form method="POST">
+        <input type="text" name="url" placeholder="Paste YouTube URL" required>
+        <button name="action" value="fetch">Get Quality</button>
+      </form>
+
+      <!-- Quality Select -->
+      {% if qualities %}
+      <form method="POST">
+        <input type="hidden" name="url" value="{{ request.form.url }}">
+        
+        <select name="quality">
+          {% for q in qualities %}
+            <option value="{{ q }}">{{ q }}p</option>
+          {% endfor %}
+        </select>
+
+        <button name="action" value="download">Download</button>
+      </form>
+      {% endif %}
+
+      <h3>{{ title }}</h3>
+      <p>{{ message }}</p>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    © 2026 <span>High Quality Downloader</span> | Made with ❤️ by You
+  </footer>
+
+</body>
+</html>

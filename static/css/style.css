@@ -1,0 +1,16 @@
+.hero {
+  height: 300px;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+}
+
+.card {
+  border-radius: 15px;
+}
+
+button {
+  font-weight: bold;
+}
+
+footer {
+  margin-top: 50px;
+}
